@@ -1,0 +1,4 @@
+<?php require 'includes/db.php'; $stmt=$pdo->prepare("SELECT * FROM posts WHERE id=? AND status='published'"); $stmt->execute([(int)($_GET['id']??0)]); $post=$stmt->fetch(); if(!$post){http_response_code(404);$pageTitle='Không tìm thấy';}else{$pageTitle=$post['title'];} require 'includes/header.php'; ?>
+<section class="wrap page-intro"><div class="eyebrow">Notes & ideas</div><h1><?= $post ? e($post['title']) : 'Không tìm thấy bài viết' ?></h1><?php if($post): ?><div class="meta"><?= e(date('d/m/Y',strtotime($post['created_at']))) ?></div><?php endif; ?></section>
+<section class="wrap content"><?php if($post): ?><div style="white-space:pre-wrap"><?= e($post['content']) ?></div><?php else: ?><p>Bài viết không tồn tại hoặc chưa được công khai.</p><?php endif; ?><p><a href="blog.php">← Quay lại góc chia sẻ</a></p></section>
+<?php require 'includes/footer.php'; ?>

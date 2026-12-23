@@ -1,0 +1,4 @@
+<?php require 'includes/db.php'; $pageTitle='Sản phẩm | Enochisa'; $items=$pdo->query("SELECT * FROM projects ORDER BY created_at DESC")->fetchAll(); require 'includes/header.php'; ?>
+<section class="wrap page-intro"><div class="eyebrow">03 / Practice</div><h1>Sản phẩm & thực hành</h1><p class="muted">Nơi lưu lại bài tập, thử nghiệm và dự án đã thực hiện.</p></section>
+<section class="wrap content"><div class="grid"><?php if($items): foreach($items as $p): ?><article class="tile"><span class="tag"><?= e($p['category'] ?: 'Project') ?></span><h3><?= e($p['title']) ?></h3><p><?= e($p['description']) ?></p><?php if($p['url']): ?><p><a href="<?= e($p['url']) ?>" target="_blank" rel="noopener">Xem dự án ↗</a></p><?php endif; ?></article><?php endforeach; else: ?><div class="empty">Chưa có dự án được đăng. Bạn có thể thêm nội dung từ Admin.</div><?php endif; ?></div></section>
+<?php require 'includes/footer.php'; ?>
